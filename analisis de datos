@@ -1,0 +1,917 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "datos = {\n",
+        "    \"usuario\": [\"Ana\", \"Carlos\", \"María\", \"Juan\", \"Ana\", \"Pedro\", \"María\", \"Carlos\", \"Juan\", \"Pedro\",\n",
+        "                \"Ana\", \"Carlos\", \"María\", \"Juan\", \"Pedro\"],\n",
+        "    \"plan\": [\"premium\", \"free\", \"premium\", \"free\", \"premium\", \"free\", \"premium\", \"free\", \"free\", \"premium\",\n",
+        "             \"premium\", \"free\", \"premium\", \"free\", \"free\"],\n",
+        "    \"contenido\": [\"Película\", \"Serie\", \"Película\", \"Serie\", \"Documental\", \"Película\", \"Serie\", \"Documental\",\n",
+        "                  \"Película\", \"Serie\", \"Película\", \"Serie\", \"Documental\", \"Película\", \"Serie\"],\n",
+        "    \"minutos_vistos\": [120, 45, 98, None, 75, 30, 110, None, 88, 95, 60, 40, 85, 70, 55],\n",
+        "    \"dispositivo\": [\"TV\", \"Celular\", \"TV\", \"Computadora\", \"Celular\", \"TV\", \"Computadora\", \"Celular\",\n",
+        "                    \"TV\", \"Computadora\", \"Celular\", \"TV\", \"Celular\", \"Computadora\", \"TV\"],\n",
+        "    \"mes\": [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3]\n",
+        "}\n",
+        "\n",
+        "df = pd.DataFrame(datos)\n",
+        "print(df)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "cfuHaBnfylBn",
+        "outputId": "d461844a-c572-462d-9f8a-c33fc0455786"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "   usuario     plan   contenido  minutos_vistos  dispositivo  mes\n",
+            "0      Ana  premium    Película           120.0           TV    1\n",
+            "1   Carlos     free       Serie            45.0      Celular    1\n",
+            "2    María  premium    Película            98.0           TV    1\n",
+            "3     Juan     free       Serie             NaN  Computadora    1\n",
+            "4      Ana  premium  Documental            75.0      Celular    2\n",
+            "5    Pedro     free    Película            30.0           TV    2\n",
+            "6    María  premium       Serie           110.0  Computadora    2\n",
+            "7   Carlos     free  Documental             NaN      Celular    2\n",
+            "8     Juan     free    Película            88.0           TV    3\n",
+            "9    Pedro  premium       Serie            95.0  Computadora    3\n",
+            "10     Ana  premium    Película            60.0      Celular    3\n",
+            "11  Carlos     free       Serie            40.0           TV    3\n",
+            "12   María  premium  Documental            85.0      Celular    3\n",
+            "13    Juan     free    Película            70.0  Computadora    3\n",
+            "14   Pedro     free       Serie            55.0           TV    3\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.info()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iz73zzhTzXFG",
+        "outputId": "37686b2b-1c0b-4c20-eb7b-aa9aad754a68"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 15 entries, 0 to 14\n",
+            "Data columns (total 6 columns):\n",
+            " #   Column          Non-Null Count  Dtype  \n",
+            "---  ------          --------------  -----  \n",
+            " 0   usuario         15 non-null     object \n",
+            " 1   plan            15 non-null     object \n",
+            " 2   contenido       15 non-null     object \n",
+            " 3   minutos_vistos  13 non-null     float64\n",
+            " 4   dispositivo     15 non-null     object \n",
+            " 5   mes             15 non-null     int64  \n",
+            "dtypes: float64(1), int64(1), object(4)\n",
+            "memory usage: 852.0+ bytes\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Rellenar NaN con el promedio de cada columna\n",
+        "df[\"minutoos_vistos\"] = df[\"minutos_vistos\"].fillna(df[\"minutos_vistos\"].mean())\n",
+        "\n",
+        "# Verificar que no queden NaN\n",
+        "print(df.info())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "6h9GxrF6z1ht",
+        "outputId": "769c2d3c-aba2-44c9-a471-753502410c06"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 15 entries, 0 to 14\n",
+            "Data columns (total 7 columns):\n",
+            " #   Column           Non-Null Count  Dtype  \n",
+            "---  ------           --------------  -----  \n",
+            " 0   usuario          15 non-null     object \n",
+            " 1   plan             15 non-null     object \n",
+            " 2   contenido        15 non-null     object \n",
+            " 3   minutos_vistos   13 non-null     float64\n",
+            " 4   dispositivo      15 non-null     object \n",
+            " 5   mes              15 non-null     int64  \n",
+            " 6   minutoos_vistos  15 non-null     float64\n",
+            "dtypes: float64(2), int64(1), object(4)\n",
+            "memory usage: 972.0+ bytes\n",
+            "None\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df[\"minutos_vistos\"] = df[\"minutos_vistos\"].fillna(df[\"minutos_vistos\"].mean())\n",
+        "print(df.info())\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KpPlZUFJ1o-Y",
+        "outputId": "88da63fa-9fce-4a31-a0f0-e18879c138b7"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 15 entries, 0 to 14\n",
+            "Data columns (total 7 columns):\n",
+            " #   Column           Non-Null Count  Dtype  \n",
+            "---  ------           --------------  -----  \n",
+            " 0   usuario          15 non-null     object \n",
+            " 1   plan             15 non-null     object \n",
+            " 2   contenido        15 non-null     object \n",
+            " 3   minutos_vistos   15 non-null     float64\n",
+            " 4   dispositivo      15 non-null     object \n",
+            " 5   mes              15 non-null     int64  \n",
+            " 6   minutoos_vistos  15 non-null     float64\n",
+            "dtypes: float64(2), int64(1), object(4)\n",
+            "memory usage: 972.0+ bytes\n",
+            "None\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "resultado= df.groupby(\"usuario\")[\"minutos_vistos\"].sum()\n",
+        "print(resultado)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "o802_Xg14ZPy",
+        "outputId": "30038d21-ab04-4ad5-c2be-f210ea16acb9"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "usuario\n",
+            "Ana       255.000000\n",
+            "Carlos    159.692308\n",
+            "Juan      232.692308\n",
+            "María     293.000000\n",
+            "Pedro     180.000000\n",
+            "Name: minutos_vistos, dtype: float64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "resultado= df.groupby(\"dispositivo\")[\"minutos_vistos\"].sum()\n",
+        "print(resultado)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "UN3vf8EQ4xTB",
+        "outputId": "df5384d8-1eb8-4d48-fe31-125f6f2b8b59"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "dispositivo\n",
+            "Celular        339.692308\n",
+            "Computadora    349.692308\n",
+            "TV             431.000000\n",
+            "Name: minutos_vistos, dtype: float64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "respuesta=df.groupby(\"plan\")[\"minutos_vistos\"].mean()\n",
+        "print(respuesta)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MXeF7M5M55s5",
+        "outputId": "047dd448-87ad-4d33-c7fd-c8397f43aee2"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "plan\n",
+            "free       59.673077\n",
+            "premium    91.857143\n",
+            "Name: minutos_vistos, dtype: float64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "respuesta1=df.groupby([\"plan\", \"contenido\"])[\"minutos_vistos\"].count()\n",
+        "print(respuesta1)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "I7_qiHKA6ll3",
+        "outputId": "5b80ffaf-738b-4339-87b6-4a388abdbd81"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "plan     contenido \n",
+            "free     Documental    1\n",
+            "         Película      3\n",
+            "         Serie         4\n",
+            "premium  Documental    2\n",
+            "         Película      3\n",
+            "         Serie         2\n",
+            "Name: minutos_vistos, dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"=== RESUMEN PLATAFORMA STREAMING ===\")\n",
+        "print(f\"Total de usuarios únicos: {df['usuario'].nunique()}\")\n",
+        "print(f\"Minutos totales consumidos: {df['minutos_vistos'].sum():.0f}\")\n",
+        "print(f\"Dispositivo más usado: {df.groupby('dispositivo')['minutos_vistos'].sum().idxmax()}\")\n",
+        "print(f\"Usuario más activo: {df.groupby('usuario')['minutos_vistos'].sum().idxmax()}\")\n",
+        "print(f\"Plan con más minutos promedio: {df.groupby('plan')['minutos_vistos'].mean().idxmax()}\")"
+      ],
+      "metadata": {
+        "id": "Cx-tv-zC7Nr4",
+        "outputId": "c75cee65-96ce-4287-d829-821f887acb9a",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "=== RESUMEN PLATAFORMA STREAMING ===\n",
+            "Total de usuarios únicos: 5\n",
+            "Minutos totales consumidos: 1120\n",
+            "Dispositivo más usado: TV\n",
+            "Usuario más activo: María\n",
+            "Plan con más minutos promedio: premium\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "datos = {\n",
+        "    \"orden_id\": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010,\n",
+        "                 1011, 1012, 1013, 1014, 1015],\n",
+        "    \"cliente\": [\"Lucas\", \"Sofía\", \"Martín\", \"Lucas\", \"Valentina\", \"Sofía\", \"Martín\",\n",
+        "                \"Lucas\", \"Valentina\", \"Sofía\", \"Martín\", \"Lucas\", \"Valentina\", \"Sofía\", \"Martín\"],\n",
+        "    \"categoria\": [\"Ropa\", \"Electrónica\", \"Ropa\", \"Hogar\", \"Electrónica\", \"Ropa\",\n",
+        "                  \"Hogar\", \"Electrónica\", \"Ropa\", \"Hogar\", \"Electrónica\", \"Ropa\",\n",
+        "                  \"Hogar\", \"Electrónica\", \"Ropa\"],\n",
+        "    \"precio_unitario\": [2500, 45000, 1800, 12000, 67000, 3200, 8500, 52000, 1500,\n",
+        "                        9800, 71000, 2800, 11000, 48000, 2100],\n",
+        "    \"cantidad\": [3, 1, 5, 2, 1, 4, 3, None, 2, 1, 1, 6, None, 2, 8],\n",
+        "    \"descuento_pct\": [10, 0, 15, 5, 20, 0, 10, 0, 25, 5, 0, 15, 10, 0, 20],\n",
+        "    \"medio_pago\": [\"tarjeta\", \"transferencia\", \"efectivo\", \"tarjeta\", \"transferencia\",\n",
+        "                   \"efectivo\", \"tarjeta\", \"transferencia\", \"efectivo\", \"tarjeta\",\n",
+        "                   \"transferencia\", \"efectivo\", \"tarjeta\", \"transferencia\", \"efectivo\"],\n",
+        "    \"mes\": [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5]\n",
+        "}\n",
+        "\n",
+        "df = pd.DataFrame(datos)\n",
+        "print(df)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "uWfqQLxJZd5m",
+        "outputId": "e94619ae-dafe-4f64-a66d-376b78172078"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "    orden_id    cliente    categoria  precio_unitario  cantidad  \\\n",
+            "0       1001      Lucas         Ropa             2500       3.0   \n",
+            "1       1002      Sofía  Electrónica            45000       1.0   \n",
+            "2       1003     Martín         Ropa             1800       5.0   \n",
+            "3       1004      Lucas        Hogar            12000       2.0   \n",
+            "4       1005  Valentina  Electrónica            67000       1.0   \n",
+            "5       1006      Sofía         Ropa             3200       4.0   \n",
+            "6       1007     Martín        Hogar             8500       3.0   \n",
+            "7       1008      Lucas  Electrónica            52000       NaN   \n",
+            "8       1009  Valentina         Ropa             1500       2.0   \n",
+            "9       1010      Sofía        Hogar             9800       1.0   \n",
+            "10      1011     Martín  Electrónica            71000       1.0   \n",
+            "11      1012      Lucas         Ropa             2800       6.0   \n",
+            "12      1013  Valentina        Hogar            11000       NaN   \n",
+            "13      1014      Sofía  Electrónica            48000       2.0   \n",
+            "14      1015     Martín         Ropa             2100       8.0   \n",
+            "\n",
+            "    descuento_pct     medio_pago  mes  \n",
+            "0              10        tarjeta    1  \n",
+            "1               0  transferencia    1  \n",
+            "2              15       efectivo    1  \n",
+            "3               5        tarjeta    2  \n",
+            "4              20  transferencia    2  \n",
+            "5               0       efectivo    2  \n",
+            "6              10        tarjeta    3  \n",
+            "7               0  transferencia    3  \n",
+            "8              25       efectivo    3  \n",
+            "9               5        tarjeta    4  \n",
+            "10              0  transferencia    4  \n",
+            "11             15       efectivo    4  \n",
+            "12             10        tarjeta    5  \n",
+            "13              0  transferencia    5  \n",
+            "14             20       efectivo    5  \n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.info()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_z2DjI1asUp8",
+        "outputId": "1c60665e-98ea-43b1-ec49-62de915fca3d"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 15 entries, 0 to 14\n",
+            "Data columns (total 8 columns):\n",
+            " #   Column           Non-Null Count  Dtype  \n",
+            "---  ------           --------------  -----  \n",
+            " 0   orden_id         15 non-null     int64  \n",
+            " 1   cliente          15 non-null     object \n",
+            " 2   categoria        15 non-null     object \n",
+            " 3   precio_unitario  15 non-null     int64  \n",
+            " 4   cantidad         13 non-null     float64\n",
+            " 5   descuento_pct    15 non-null     int64  \n",
+            " 6   medio_pago       15 non-null     object \n",
+            " 7   mes              15 non-null     int64  \n",
+            "dtypes: float64(1), int64(4), object(3)\n",
+            "memory usage: 1.1+ KB\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df[\"cantidad\"] = df[\"cantidad\"].fillna(df[\"cantidad\"].mean())\n",
+        "print(df.info())\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CP56BP_ev3Ok",
+        "outputId": "2d69291e-2a15-4c30-8d73-a45c9d79f13b"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 15 entries, 0 to 14\n",
+            "Data columns (total 8 columns):\n",
+            " #   Column           Non-Null Count  Dtype  \n",
+            "---  ------           --------------  -----  \n",
+            " 0   orden_id         15 non-null     int64  \n",
+            " 1   cliente          15 non-null     object \n",
+            " 2   categoria        15 non-null     object \n",
+            " 3   precio_unitario  15 non-null     int64  \n",
+            " 4   cantidad         15 non-null     float64\n",
+            " 5   descuento_pct    15 non-null     int64  \n",
+            " 6   medio_pago       15 non-null     object \n",
+            " 7   mes              15 non-null     int64  \n",
+            "dtypes: float64(1), int64(4), object(3)\n",
+            "memory usage: 1.1+ KB\n",
+            "None\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df[\"ingreso_total\"] = df[\"precio_unitario\"] * df[\"cantidad\"] * (1 - df[\"descuento_pct\"] / 100)\n",
+        "print(df[[\"cliente\", \"precio_unitario\", \"cantidad\", \"descuento_pct\", \"ingreso_total\"]])\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8tCTxpYC0js9",
+        "outputId": "e629b581-caab-4263-9e5c-16cd4bee1efa"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "      cliente  precio_unitario  cantidad  descuento_pct  ingreso_total\n",
+            "0       Lucas             2500       3.0             10         6750.0\n",
+            "1       Sofía            45000       1.0              0        45000.0\n",
+            "2      Martín             1800       5.0             15         7650.0\n",
+            "3       Lucas            12000       2.0              5        22800.0\n",
+            "4   Valentina            67000       1.0             20        53600.0\n",
+            "5       Sofía             3200       4.0              0        12800.0\n",
+            "6      Martín             8500       3.0             10        22950.0\n",
+            "7       Lucas            52000       3.0              0       156000.0\n",
+            "8   Valentina             1500       2.0             25         2250.0\n",
+            "9       Sofía             9800       1.0              5         9310.0\n",
+            "10     Martín            71000       1.0              0        71000.0\n",
+            "11      Lucas             2800       6.0             15        14280.0\n",
+            "12  Valentina            11000       3.0             10        29700.0\n",
+            "13      Sofía            48000       2.0              0        96000.0\n",
+            "14     Martín             2100       8.0             20        13440.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"cliente\")[\"ingreso_total\"].sum()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 241
+        },
+        "id": "S6CNSXdA0xFY",
+        "outputId": "bc49547d-f755-4abd-ab82-cba0965823cf"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "cliente\n",
+              "Lucas        199830.0\n",
+              "Martín       115040.0\n",
+              "Sofía        163110.0\n",
+              "Valentina     85550.0\n",
+              "Name: ingreso_total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>ingreso_total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>cliente</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Lucas</th>\n",
+              "      <td>199830.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Martín</th>\n",
+              "      <td>115040.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Sofía</th>\n",
+              "      <td>163110.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Valentina</th>\n",
+              "      <td>85550.0</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 6
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby('categoria')[\"ingreso_total\"].sum()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 210
+        },
+        "id": "TTgwqZoV2rgn",
+        "outputId": "332d3250-9e3c-4d24-c3a6-ce50477a71f2"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "categoria\n",
+              "Electrónica    421600.0\n",
+              "Hogar           84760.0\n",
+              "Ropa            57170.0\n",
+              "Name: ingreso_total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>ingreso_total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>categoria</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Electrónica</th>\n",
+              "      <td>421600.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Hogar</th>\n",
+              "      <td>84760.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Ropa</th>\n",
+              "      <td>57170.0</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 9
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby('medio_pago')[\"ingreso_total\"].sum()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 210
+        },
+        "id": "_WD5TkE975ig",
+        "outputId": "27a69bb8-a998-4618-f933-47047d1f9607"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "medio_pago\n",
+              "efectivo          50420.0\n",
+              "tarjeta           91510.0\n",
+              "transferencia    421600.0\n",
+              "Name: ingreso_total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>ingreso_total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>medio_pago</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>efectivo</th>\n",
+              "      <td>50420.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>tarjeta</th>\n",
+              "      <td>91510.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>transferencia</th>\n",
+              "      <td>421600.0</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 11
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby('mes')[\"ingreso_total\"].sum()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 272
+        },
+        "id": "zApMXD8e8IHB",
+        "outputId": "4dda500c-e9fa-49af-cec7-ecb78d06c276"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "mes\n",
+              "1     59400.0\n",
+              "2     89200.0\n",
+              "3    181200.0\n",
+              "4     94590.0\n",
+              "5    139140.0\n",
+              "Name: ingreso_total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>ingreso_total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>mes</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>1</th>\n",
+              "      <td>59400.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>2</th>\n",
+              "      <td>89200.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>3</th>\n",
+              "      <td>181200.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4</th>\n",
+              "      <td>94590.0</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>5</th>\n",
+              "      <td>139140.0</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 12
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "df.groupby(\"cliente\")[\"descuento_pct\"].mean()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 241
+        },
+        "id": "P-Qgj9gC-Jn3",
+        "outputId": "ddae1e92-1e3b-4725-c9c6-9d9a768e3a9e"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "cliente\n",
+              "Lucas         7.500000\n",
+              "Martín       11.250000\n",
+              "Sofía         1.250000\n",
+              "Valentina    18.333333\n",
+              "Name: descuento_pct, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>descuento_pct</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>cliente</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Lucas</th>\n",
+              "      <td>7.500000</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Martín</th>\n",
+              "      <td>11.250000</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Sofía</th>\n",
+              "      <td>1.250000</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Valentina</th>\n",
+              "      <td>18.333333</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 19
+        }
+      ]
+    }
+  ]
+}
